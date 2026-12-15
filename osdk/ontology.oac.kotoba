@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-851
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.primaryeducationcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-851")
+  (:iri-base "https://itonami.cloud/ns/primary-education-coordination#")
+
+  (class :primary-education-coordination/StudentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:primary-education-coordination/DomainGovernedArtifact])
+    (:primary-key :primary-education-coordination/entityId)
+    (:required [:primary-education-coordination/entityId :primary-education-coordination/givenNameRomaji :primary-education-coordination/familyNameRomaji :primary-education-coordination/enrollmentDate :primary-education-coordination/isVerified :primary-education-coordination/guardianCount])
+    (:invariant "Every GovernorSession must traverse all pipeline stages in order; no stage may be skipped or re-entered.")
+    (:meaning "Orchestrates the propose → advise → govern → decide → commit|hold|escalate trust-building sequence for every SchoolProposal."))
+
+  (class :primary-education-coordination/SchoolProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:primary-education-coordination/DomainGovernedArtifact])
+    (:primary-key :primary-education-coordination/entityId)
+    (:required [:primary-education-coordination/entityId :primary-education-coordination/proposalKind :primary-education-coordination/effectValue :primary-education-coordination/submittedAt :primary-education-coordination/governorDecision :primary-education-coordination/isApproved])
+    (:invariant "If any hard check fails, the GovernorSession is immediately terminated with a rejection; no subsequent stage may execute.")
+    (:meaning "Applies the three permanent, un-overridable checks: student verified, effect is propose, and scope exclusion."))
+
+  (class :primary-education-coordination/GovernorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:primary-education-coordination/DomainGovernedArtifact])
+    (:primary-key :primary-education-coordination/entityId)
+    (:required [:primary-education-coordination/entityId :primary-education-coordination/currentPhase :primary-education-coordination/trustScore :primary-education-coordination/hardCheckFailures :primary-education-coordination/sessionOpenedAt :primary-education-coordination/isTerminal])
+    (:invariant "Any proposalKind outside the closed allowlist is rejected before pipeline entry; this check cannot be overridden by any actor or configurati")
+    (:meaning "Permanently blocks grading/academic assessment, curriculum/pedagogical decisions, disciplinary action, special-education (IEP) determination"))
+
+  (class :primary-education-coordination/RolloutPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:primary-education-coordination/DomainGovernedArtifact])
+    (:primary-key :primary-education-coordination/entityId)
+    (:required [:primary-education-coordination/entityId :primary-education-coordination/phaseNumber :primary-education-coordination/phaseLabel :primary-education-coordination/activatedAt :primary-education-coordination/allowedProposalKinds :primary-education-coordination/isActive])
+    (:invariant "A proposalKind not listed in the active phase's allowedProposalKinds is rejected; phases may only advance forward (0→1→2→3), never backward.")
+    (:meaning "Controls which proposal kinds are permitted based on the current active rollout phase (0–3)."))
+
+  (class :primary-education-coordination/GuardianContact
+    (:extends [:kotoba/Resource])
+    (:implements [:primary-education-coordination/DomainGovernedArtifact])
+    (:primary-key :primary-education-coordination/entityId)
+    (:required [:primary-education-coordination/entityId :primary-education-coordination/guardianNameRomaji :primary-education-coordination/relationshipType :primary-education-coordination/contactChannel :primary-education-coordination/lastContactedAt])
+    (:invariant "A SchoolProposal referencing a StudentRecord with isVerified=false is rejected at the Governor stage; this check is permanent and un-overrid")
+    (:meaning "Ensures that the target student exists AND is registered/verified in the store before any proposal proceeds."))
+
+  (class :primary-education-coordination/StaffShiftProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:primary-education-coordination/DomainGovernedArtifact])
+    (:primary-key :primary-education-coordination/entityId)
+    (:required [:primary-education-coordination/entityId :primary-education-coordination/staffRole :primary-education-coordination/proposedStartDate :primary-education-coordination/proposedEndDate :primary-education-coordination/isApproved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A proposal to coordinate a staff shift adjustment. Subject to Governor scope exclusion for any disciplinary or pedagogical implications."))
+
+  (relation :primary-education-coordination/studentEnrollment
+    (:from :primary-education-coordination/StudentRecord)
+    (:to :primary-education-coordination/SchoolProposal)
+    (:foreign-key :primary-education-coordination/entityId))
+
+  (relation :primary-education-coordination/governorEvaluatesProposal
+    (:from :primary-education-coordination/GovernorSession)
+    (:to :primary-education-coordination/SchoolProposal)
+    (:foreign-key :primary-education-coordination/entityId))
+
+  (relation :primary-education-coordination/phaseGatesProposal
+    (:from :primary-education-coordination/RolloutPhase)
+    (:to :primary-education-coordination/SchoolProposal)
+    (:foreign-key :primary-education-coordination/entityId))
+
+  (relation :primary-education-coordination/guardianLinkedToStudent
+    (:from :primary-education-coordination/GuardianContact)
+    (:to :primary-education-coordination/StudentRecord)
+    (:foreign-key :primary-education-coordination/entityId))
+
+  (relation :primary-education-coordination/shiftProposalUnderGovernor
+    (:from :primary-education-coordination/StaffShiftProposal)
+    (:to :primary-education-coordination/GovernorSession)
+    (:foreign-key :primary-education-coordination/entityId))
+
+  (action :primary-education-coordination/submit-coordination-proposal
+    (:target :primary-education-coordination/SchoolProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new SchoolProposal with effectValue set to 'propose' and validates that the proposalKind is within the closed allowlist."))
+
+  (action :primary-education-coordination/run-governor-pipeline
+    (:target :primary-education-coordination/GovernorSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a GovernorSession and advances it through propose → advise → govern → decide stages, applying the three HARD checks (student verified, effect is propose, scope exclusion)"))
+
+  (action :primary-education-coordination/activate-rollout-phase
+    (:target :primary-education-coordination/RolloutPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the isActive flag to true for the specified RolloutPhase and deactivates any previously active phase, enforcing the staged rollout sequence 0→3."))
+
+  (action :primary-education-coordination/register-guardian-contact
+    (:target :primary-education-coordination/GuardianContact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new GuardianContact record and links it to an existing StudentRecord, incrementing the student's guardianCount."))
+
+  (action :primary-education-coordination/approve-staff-shift
+    (:target :primary-education-coordination/StaffShiftProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a StaffShiftProposal as approved after Governor review, only if the proposal passed all hard checks and the current rollout phase permits staff-shift proposals."))
+
+)
