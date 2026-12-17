@@ -1,6 +1,6 @@
-export { GovernorSession } from './objects/GovernorSession.js';
-export { GuardianContact } from './objects/GuardianContact.js';
-export { RolloutPhase } from './objects/RolloutPhase.js';
-export { SchoolProposal } from './objects/SchoolProposal.js';
-export { StaffShiftProposal } from './objects/StaffShiftProposal.js';
-export { StudentRecord } from './objects/StudentRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic851ConceptNode } from './objects/Isic851ConceptNode.js';
+export { Isic851CrosswalkEdge } from './objects/Isic851CrosswalkEdge.js';
+export { Isic851Receipt } from './objects/Isic851Receipt.js';
+export { Isic851SchemeEntry } from './objects/Isic851SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
