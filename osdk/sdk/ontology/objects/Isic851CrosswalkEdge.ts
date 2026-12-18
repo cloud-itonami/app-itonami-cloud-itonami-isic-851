@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SchoolProposal } from './SchoolProposal.js';
+import type { Isic851ConceptNode } from './Isic851ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RolloutPhase {
+export namespace Isic851CrosswalkEdge {
   export type PropertyKeys =
-    | 'activatedAt'
-    | 'allowedProposalKinds'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'phaseLabel'
-    | 'phaseNumber'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gatedProposals: SchoolProposal.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic851ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activatedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AllowedProposalKinds'
+     *   display name: 'ConceptNodeId'
      */
-    readonly allowedProposalKinds: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace RolloutPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace RolloutPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseNumber: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace RolloutPhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RolloutPhase, RolloutPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic851CrosswalkEdge, Isic851CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RolloutPhase.Props = keyof RolloutPhase.Props,
-  > = $Osdk.Instance<RolloutPhase, OPTIONS, K>;
+    K extends keyof Isic851CrosswalkEdge.Props = keyof Isic851CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic851CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RolloutPhase.Props = keyof RolloutPhase.Props,
+    K extends keyof Isic851CrosswalkEdge.Props = keyof Isic851CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RolloutPhase extends $ObjectTypeDefinition {
+export interface Isic851CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RolloutPhase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic851CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RolloutPhase.ObjectSet;
-    props: RolloutPhase.Props;
-    linksType: RolloutPhase.Links;
-    strictProps: RolloutPhase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RolloutPhase';
-    description: 'A staged rollout phase (0–3) that gates which proposal kinds are permitted. Phase 0 is read-only; Phase 1 enables attendance-note logging only; Phase 2 adds meeting, supply, and st';
-    displayName: 'Rollout Phase';
+    objectSet: Isic851CrosswalkEdge.ObjectSet;
+    props: Isic851CrosswalkEdge.Props;
+    linksType: Isic851CrosswalkEdge.Links;
+    strictProps: Isic851CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic851CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-851 concepts to external registries.';
+    displayName: 'ISIC-851 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface RolloutPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gatedProposals: $ObjectMetadata.Link<SchoolProposal, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic851ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AllowedProposalKinds'
+       *   display name: 'ConceptNodeId'
        */
-      allowedProposalKinds: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface RolloutPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface RolloutPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface RolloutPhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RolloutPhase';
+    rid: 'ri.Isic851CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RolloutPhase = {
+export const Isic851CrosswalkEdge = {
   type: 'object',
-  apiName: 'RolloutPhase',
+  apiName: 'Isic851CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RolloutPhase',
+    rid: 'ri.Isic851CrosswalkEdge',
   },
-} satisfies RolloutPhase & { internalDoNotUseMetadata: { rid: string } } as RolloutPhase;
+} satisfies Isic851CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic851CrosswalkEdge;

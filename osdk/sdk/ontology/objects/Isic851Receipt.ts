@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SchoolProposal } from './SchoolProposal.js';
-import type { StaffShiftProposal } from './StaffShiftProposal.js';
+import type { Isic851SchemeEntry } from './Isic851SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorSession {
+export namespace Isic851Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentPhase'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hardCheckFailures'
-    | 'isTerminal'
-    | 'sessionOpenedAt'
-    | 'trustScore'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly evaluatedProposals: SchoolProposal.ObjectSet;
-    readonly shiftProposal: $SingleLinkAccessor<StaffShiftProposal>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic851SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace GovernorSession {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentPhase'
-     */
-    readonly currentPhase: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace GovernorSession {
     /**
      *   property status: active
      *
-     *   display name: 'HardCheckFailures'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hardCheckFailures: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsTerminal'
+     *   display name: 'ReceiptId'
      */
-    readonly isTerminal: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SessionOpenedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionOpenedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrustScore'
+     *   display name: 'RootCid'
      */
-    readonly trustScore: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace GovernorSession {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorSession, GovernorSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic851Receipt, Isic851Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorSession.Props = keyof GovernorSession.Props,
-  > = $Osdk.Instance<GovernorSession, OPTIONS, K>;
+    K extends keyof Isic851Receipt.Props = keyof Isic851Receipt.Props,
+  > = $Osdk.Instance<Isic851Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorSession.Props = keyof GovernorSession.Props,
+    K extends keyof Isic851Receipt.Props = keyof Isic851Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorSession extends $ObjectTypeDefinition {
+export interface Isic851Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorSession';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic851Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorSession.ObjectSet;
-    props: GovernorSession.Props;
-    linksType: GovernorSession.Links;
-    strictProps: GovernorSession.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'GovernorSession';
-    description: 'An instance of the schoolops-governor pipeline that evaluates a proposal through the propose → advise → govern → decide → commit|hold|escalate stages.';
-    displayName: 'Governor Session';
+    objectSet: Isic851Receipt.ObjectSet;
+    props: Isic851Receipt.Props;
+    linksType: Isic851Receipt.Links;
+    strictProps: Isic851Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic851Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-851.';
+    displayName: 'ISIC-851 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,24 @@ export interface GovernorSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatedProposals: $ObjectMetadata.Link<SchoolProposal, true>;
-      shiftProposal: $ObjectMetadata.Link<StaffShiftProposal, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic851SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +187,9 @@ export interface GovernorSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentPhase'
-       */
-      currentPhase: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +205,39 @@ export interface GovernorSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HardCheckFailures'
+       *   display name: 'OntologyVerificationState'
        */
-      hardCheckFailures: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsTerminal'
+       *   display name: 'ReceiptId'
        */
-      isTerminal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionOpenedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionOpenedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrustScore'
+       *   display name: 'RootCid'
        */
-      trustScore: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface GovernorSession extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorSession';
+    rid: 'ri.Isic851Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorSession = {
+export const Isic851Receipt = {
   type: 'object',
-  apiName: 'GovernorSession',
+  apiName: 'Isic851Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorSession',
+    rid: 'ri.Isic851Receipt',
   },
-} satisfies GovernorSession & { internalDoNotUseMetadata: { rid: string } } as GovernorSession;
+} satisfies Isic851Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic851Receipt;
